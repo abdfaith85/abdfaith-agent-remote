@@ -1,0 +1,1 @@
+{"description":"Tiny LAN-first relay for Abdfaith Agent Remote — HTTP API + SSE + UDP discovery. No dependencies, no telemetry.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"abdfaith-agent-relay","scripts":{"check":"node --check server.js","start":"node server.js"},"type":"commonjs","version":"0.1.0"}

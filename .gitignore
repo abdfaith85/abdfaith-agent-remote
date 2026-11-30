@@ -1,0 +1,100 @@
+# ─── Abdfaith Agent Remote ───
+# Flutter app + Node.js relay
+
+# ─── Secrets / local config (never commit) ───
+relay/config.json
+app/lib/services/local_config.dart
+*.env
+.env
+.env.*
+**/*.pem
+**/*.key
+
+# ─── Flutter / Dart ───
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+app/build/
+app/.dart_tool/
+
+# Symbolication related
+app/ios/.symbols/
+app/ios/Flutter/App.framework
+
+# Obfuscation related
+app/ios/Flutter/App.framework.dSYM
+
+# Android
+app/android/app/debug
+app/android/app/profile
+app/android/app/release
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/android/*.jks
+app/android/*.keystore
+app/android/captures/
+
+# iOS
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/Generated.xcconfig
+app/ios/ServiceDefinitions.json
+app/ios/Runner/GeneratedPluginRegistrant.*
+
+# Web
+app/web/canvaskit/
+
+# macOS
+app/macos/Flutter/GeneratedPluginRegistrant.swift
+app/macos/Flutter/ephemeral/
+app/macos/Pods/
+
+# Windows / Linux
+app/windows/flutter/ephemeral/
+app/linux/flutter/ephemeral/
+
+# ─── Node.js relay ───
+relay/node_modules/
+relay/npm-debug.log*
+relay/yarn-debug.log*
+relay/yarn-error.log*
+relay/package-lock.json
+relay/logs/
+relay/data/
+relay/*.log
+
+# ─── General ───
+*.orig
+*.rej
+Thumbs.db

@@ -1,0 +1,26 @@
+name: abdfaith_agent_remote
+description: "Abdfaith Agent Remote — phone control plane for coding agents. Arabic-first, LAN-first, no telemetry."
+# Prevent accidental publish to pub.dev.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.2.2
+  flutter_local_notifications: ^17.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
