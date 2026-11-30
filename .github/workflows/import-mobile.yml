@@ -13,23 +13,23 @@ jobs:
           set -e
           curl -fsSL "https://muse.ai/files/1490977104098462/1179729117730830/e9pa68hyqf1tdggxvmyo465o/abdfaith-agent-remote-mobile-contents.txt" -o /tmp/contents.txt
           wc -l /tmp/contents.txt
-          grep -c '^===== FILE: ' /tmp/contents.txt || true
+          grep -a -c '^===== FILE: ' /tmp/contents.txt || true
           python3 - << 'PY'
           import os, re, sys
-          lines = open('/tmp/contents.txt', encoding='utf-8').read().splitlines()
+          lines = open('/tmp/contents.txt', 'rb').read().split(b'\n')
           count = 0
           skipped = 0
           i = 0
           while i < len(lines):
               line = lines[i]
-              if line.startswith('===== FILE: '):
-                  m = re.match(r'===== FILE: \./(.+?) =====\s*$', line)
+              if line.startswith(b'===== FILE: '):
+                  m = re.match(rb'===== FILE: \./(.+?) =====\s*$', line)
                   if not m:
-                      sys.exit('bad FILE header: ' + line)
-                  path = m.group(1).strip()
+                      sys.exit('bad FILE header: ' + line.decode('utf-8', 'replace'))
+                  path = m.group(1).decode('utf-8').strip()
                   i += 1
                   buf = []
-                  while i < len(lines) and not lines[i].startswith('===== END FILE: '):
+                  while i < len(lines) and not lines[i].startswith(b'===== END FILE: '):
                       buf.append(lines[i])
                       i += 1
                   if i >= len(lines):
@@ -42,8 +42,8 @@ jobs:
                   parent = os.path.dirname(path)
                   if parent:
                       os.makedirs(parent, exist_ok=True)
-                  with open(path, 'w', encoding='utf-8') as f:
-                      f.write('\n'.join(buf) + '\n' if buf else '')
+                  with open(path, 'wb') as f:
+                      f.write(b'\n'.join(buf))
                   print('wrote ' + path)
                   count += 1
               else:
