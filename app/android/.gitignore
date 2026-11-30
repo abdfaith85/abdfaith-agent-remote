@@ -1,0 +1,5 @@
+gradle-wrapper.jar
+/local.properties
+/.gradle
+/captures
+app/app.iml

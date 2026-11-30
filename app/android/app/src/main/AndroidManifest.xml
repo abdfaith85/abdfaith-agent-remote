@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      Permissions needed by Abdfaith Agent Remote (see mobile/NOTES.md):
+
+      INTERNET                 — talk to the relay over HTTP on the LAN.
+      ACCESS_NETWORK_STATE     — check Wi-Fi / LAN connectivity.
+      ACCESS_WIFI_STATE        — read the current Wi-Fi network (discovery).
+      CHANGE_WIFI_MULTICAST_STATE — receive UDP broadcast replies from the
+                                   relay during LAN discovery (port 41234).
+      POST_NOTIFICATIONS       — local "agent finished" notification
+                                   (Android 13+; requested at runtime by
+                                   flutter_local_notifications).
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="التحكّم بالوكلاء"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
+        <!--
+          usesCleartextTraffic="true" is intentional for now: the relay is
+          plain HTTP on the local network by design (LAN-first, no cloud).
+          If a local-TLS relay is added later (see ARCHITECTURE.md roadmap),
+          remove this and add a network security config instead.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!--
+              The NormalTheme meta-data is used by the Flutter embedding to
+              theme the Android window while the Flutter view is starting.
+            -->
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!--
+          Flutter embedding v2. Do not remove: without it the engine cannot
+          attach to MainActivity.
+        -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>

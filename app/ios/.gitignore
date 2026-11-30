@@ -1,0 +1,8 @@
+Pods/
+.symlinks/
+Flutter/Flutter.framework
+Flutter/Flutter.podspec
+Flutter/Generated.xcconfig
+Flutter/ephemeral/
+ServiceDefinitions.json
+Runner/GeneratedPluginRegistrant.*

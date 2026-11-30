@@ -1,0 +1,72 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '0.1.0'
+}
+
+android {
+    namespace "com.abdfaith.agentremote"
+    compileSdkVersion flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        // The applicationId is the unique ID of this app on a device.
+        // It must match the package of MainActivity and the iOS bundle ID
+        // family (com.abdfaith.agentremote) — see mobile/NOTES.md.
+        applicationId "com.abdfaith.agentremote"
+        // flutter.minSdkVersion / targetSdkVersion come from the Flutter
+        // SDK so the app always tracks what the installed Flutter supports.
+        // NOTE: flutter_local_notifications and LAN discovery need at least
+        // minSdk 21; Flutter 3.19 defaults to 19 — bump flutter.minSdkVersion
+        // in local.properties / the Flutter SDK default if the build
+        // complains, or set minSdkVersion 21 here explicitly.
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+
+    buildTypes {
+        release {
+            // TODO: replace with a real release signing config before
+            // publishing (see mobile/android/README.md). The debug key is
+            // only a placeholder so `flutter build apk --release` works.
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}

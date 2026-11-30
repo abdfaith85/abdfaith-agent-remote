@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug manifest: the Flutter tool needs INTERNET to talk to the running
+     app (hot reload, DevTools). The main manifest already declares it; this
+     file exists so `flutter run` works exactly like a standard Flutter app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
