@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand teal, the app's seed colour (see lib/main.dart). Used by
+         launch_background.xml; a raw "#..." literal is not allowed in a
+         drawable reference, so the colour lives here. -->
+    <color name="brand_teal">#0F766E</color>
+</resources>
