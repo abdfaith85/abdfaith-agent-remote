@@ -2,5 +2,5 @@
 <!-- Launch screen background: solid teal (the app's seed colour, see
      lib/main.dart) while the Flutter engine starts. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="#0F766E" />
+    <item android:drawable="@color/brand_teal" />
 </layer-list>
